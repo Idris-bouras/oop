@@ -1,10 +1,10 @@
 public class Book {
 
-    // 1. Private Attributes (Encapsulation)
     private String title;
     private String author;
     private double price;
     private int year;
+    private int page;     //task 1
 
     // 2. Static Attribute (Shared by all objects)
     private static int bookCount = 0;
@@ -15,19 +15,23 @@ public class Book {
         this.author = "Unknown";
         this.price = 1.0;
         this.year = 2026;
-
+        this.page = 0;     //task 1
         bookCount++;
     }
 
     // 4. Parameterized Constructor (with validation)
-    public Book(String title, String author, double price, int year) {
+    public Book(String title, String author, double price, int year, int page) {
+        this.title = "Untitled";
+        this.author = "Unknown";
+        this.price = 1.0;
+        this.year = 2026;
+        this.page = 0;
 
-        // Use setters to reuse validation logic
         setTitle(title);
         setAuthor(author);
         setPrice(price);
         setYear(year);
-
+        setPage(page);     //task 1 
         bookCount++;
     }
 
@@ -46,6 +50,10 @@ public class Book {
 
     public int getYear() {
         return year;
+    }
+
+    public int getPage() {      //task 1
+        return page;
     }
 
     public static int getBookCount() {
@@ -78,19 +86,27 @@ public class Book {
     }
 
     public void setYear(int year) {
-        if (year >= 1400 && year <= 2026) {
+        if (year > 1400 && year <= 2026) {
             this.year = year;
         } else {
-            System.out.println("Invalid year. Must be between 1400 and 2026.");
+            System.out.println("Invalid year. Must be > 1 and <= 2026.");
         }
     }
 
-    // 7. Behavior
+    public void setPage(int page) {
+        if (page > 0) {
+            this.page = page;
+        } else {
+            System.out.println("Invalid page count. Must be > 0.");
+        }
+    }
+
     public void displayInfo() {
         System.out.println("Title: " + title);
         System.out.println("Author: " + author);
         System.out.println("Price: " + price + " DA");
         System.out.println("Year: " + year);
+        System.out.println("Pages: " + page);       //task 1
         System.out.println("---------------------------");
     }
 
@@ -103,5 +119,13 @@ public class Book {
     public static void resetCounter() {
         bookCount = 0;
         System.out.println("Book counter has been reset.");
+    }
+
+    public boolean islongbook() {
+        return page > 300;
+    }
+
+    public Book(String title, String author) {
+        this(title, author, 1.0, 2026, 266);
     }
 }
